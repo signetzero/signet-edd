@@ -1,0 +1,228 @@
+/**
+ * The Releases screen, on top of seb-admin.css.
+ *
+ * @package Signet for Easy Digital Downloads
+ * @since   1.2.0
+ */
+
+.seb-rel .seb-settings-card {
+	margin-block-end: 20px;
+}
+
+.seb-rel .seb-card-header {
+	justify-content: space-between;
+}
+
+.seb-rel-grid {
+	align-items: start;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+}
+
+.seb-rel h3 {
+	color: var(--seb-ink);
+	font-size: 14px;
+	margin: 0 0 10px;
+}
+
+.seb-rel-grid ul + h3 {
+	margin-block-start: 20px;
+}
+
+.seb-rel-checks,
+.seb-rel-targets,
+.seb-rel-done {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.seb-rel-checks li {
+	border-block-start: 1px solid var(--seb-line);
+	display: grid;
+	gap: 8px;
+	grid-template-columns: 22px minmax(0, 170px) minmax(0, 1fr);
+	margin: 0;
+	padding: 9px 0;
+}
+
+.seb-rel-checks li:first-child,
+.seb-rel-targets li:first-child,
+.seb-rel-done li:first-child {
+	border-block-start: 0;
+	padding-block-start: 0;
+}
+
+.seb-rel-checks strong {
+	color: var(--seb-ink);
+	font-weight: 600;
+}
+
+.seb-rel-checks li > span:last-child {
+	color: var(--seb-muted);
+	overflow-wrap: anywhere;
+}
+
+.seb-rel-checks .is-good .dashicons {
+	color: var(--seb-success);
+}
+
+.seb-rel-checks .is-bad .dashicons {
+	color: var(--seb-danger);
+}
+
+.seb-rel-error {
+	background: var(--seb-danger-soft);
+	border: 1px solid var(--seb-danger-line);
+	border-radius: var(--seb-radius-sm);
+	color: var(--seb-ink);
+	margin: 0 0 16px;
+	padding: 12px 16px;
+}
+
+.seb-rel-notes {
+	color: var(--seb-muted);
+	list-style: disc;
+	margin: 0;
+	padding-inline-start: 18px;
+}
+
+.seb-rel-side {
+	border-inline-start: 1px solid var(--seb-line);
+	padding-inline-start: 24px;
+}
+
+.seb-rel-versions {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 15px;
+	gap: 10px;
+	margin: 0 0 16px;
+}
+
+.seb-rel-versions span {
+	color: var(--seb-muted);
+}
+
+.seb-rel-versions strong {
+	color: var(--seb-ink);
+	font-size: 22px;
+}
+
+.seb-rel-targets {
+	margin-block-end: 18px;
+}
+
+.seb-rel-targets li {
+	border-block-start: 1px solid var(--seb-line);
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	margin: 0;
+	padding: 6px 0;
+}
+
+.seb-rel-targets span {
+	color: var(--seb-muted);
+	white-space: nowrap;
+}
+
+.seb-rel-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.seb-rel-form {
+	margin: 0;
+}
+
+.seb-rel-quiet {
+	color: var(--seb-muted);
+	font-size: 12.5px;
+	margin: 14px 0 0;
+}
+
+.seb-rel-empty p {
+	font-size: 14px;
+	margin: 0 0 6px;
+	max-width: 70ch;
+}
+
+.seb-rel-look {
+	margin-block-end: 24px;
+}
+
+.seb-rel-done li {
+	align-items: center;
+	border-block-start: 1px solid var(--seb-line);
+	display: grid;
+	gap: 14px;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(120px, auto);
+	margin: 0;
+	padding: 12px 0;
+}
+
+.seb-rel-done li > :last-child {
+	justify-self: end;
+}
+
+@media (max-width: 960px) {
+	.seb-rel-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.seb-rel-side {
+		border-block-start: 1px solid var(--seb-line);
+		border-inline-start: 0;
+		padding-block-start: 20px;
+		padding-inline-start: 0;
+	}
+
+	.seb-rel-done li {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.seb-rel-done li > :last-child {
+		justify-self: start;
+	}
+}
+
+@media (max-width: 600px) {
+	.seb-rel-checks li {
+		grid-template-columns: 22px minmax(0, 1fr);
+	}
+
+	.seb-rel-checks li > span:last-child {
+		grid-column: 2;
+	}
+}
+
+.seb-rel code {
+	background: var(--seb-canvas-soft);
+	border-radius: 4px;
+	font-size: 12px;
+	padding: 1px 5px;
+}
+
+.seb-rel-also {
+	margin: 0 0 18px;
+}
+
+.wp-core-ui .seb-rel .button.seb-button-primary {
+	font-size: 14px;
+	padding: 10px 20px;
+}
+
+/* WordPress's own disabled style is grey on nothing, with !important. */
+.wp-core-ui .seb-rel .button.seb-button-primary:disabled {
+	background: #6b7280 !important;
+	box-shadow: none !important;
+	color: #fff !important;
+	cursor: not-allowed;
+	opacity: 1;
+	transform: none;
+}

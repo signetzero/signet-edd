@@ -1,0 +1,60 @@
+/**
+ * Signet for Easy Digital Downloads admin design tokens.
+ *
+ * The admin palette. Custom properties on :root rather than literals, so a
+ * store can re-theme the screen by overriding these alone.
+ *
+ * --seb-brand is a background and decoration colour only: about 1.5:1 on
+ * white. Gold text and icons use --seb-brand-deep.
+ *
+ * @package Signet for Easy Digital Downloads
+ * @since   1.1.0
+ */
+
+:root {
+	/* Brand ------------------------------------------------------------- */
+	--seb-brand: #ffd957;
+	--seb-brand-strong: #f7c531;
+	--seb-brand-deep: #a97c07;
+	--seb-brand-soft: #fff8e2;
+	--seb-brand-tint: #fffcf0;
+	--seb-brand-ring: rgba(247, 197, 49, 0.40);
+
+	/* Ink and neutrals -------------------------------------------------- */
+	--seb-ink: #262e33;
+	--seb-ink-hover: #364149;
+	--seb-text: #262e33;
+	--seb-muted: #6b7280;
+	--seb-faint: #9ca3af;
+	--seb-line: #e7e4dc;
+	--seb-line-strong: #d5d1c6;
+	--seb-surface: #ffffff;
+	--seb-canvas: #faf8f4;
+	--seb-canvas-soft: #f4f1ea;
+
+	/* Status ------------------------------------------------------------ */
+	--seb-success: #2f9e79;
+	--seb-success-soft: #e8f6f1;
+	--seb-success-line: #bfe5d8;
+	--seb-danger: #d9482c;
+	--seb-danger-soft: #fdeee9;
+	--seb-danger-line: #f6c9bd;
+	--seb-warning: #c47f04;
+	--seb-warning-soft: #fdf4e3;
+	--seb-warning-line: #f3ddab;
+	--seb-info: #2f6fed;
+	--seb-info-soft: #eef3fe;
+	--seb-info-line: #cbdcfb;
+
+	/* Composites -------------------------------------------------------- */
+	--seb-gradient-brand: linear-gradient(135deg, #ffd957 0%, #f7bd2e 100%);
+	--seb-gradient-ink: linear-gradient(135deg, #313b41 0%, #1c2327 100%);
+
+	--seb-shadow-sm: 0 1px 3px rgba(38, 46, 51, 0.08);
+	--seb-shadow-md: 0 4px 16px rgba(38, 46, 51, 0.09);
+	--seb-shadow-lg: 0 12px 30px rgba(169, 124, 7, 0.20);
+	--seb-shadow-ink: 0 4px 14px rgba(38, 46, 51, 0.24);
+
+	--seb-radius: 12px;
+	--seb-radius-sm: 8px;
+}

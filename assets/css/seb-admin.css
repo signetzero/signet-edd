@@ -1,0 +1,485 @@
+/**
+ * Signet for Easy Digital Downloads admin components.
+ *
+ * The admin layout, in yellow and ink: settings header, canvas content
+ * region, card grid, fields, buttons, pills, notices and the sticky save bar,
+ * plus the list of events this store sends. Copied from the WooCommerce
+ * bridge's swb-admin.css, so the two plugins share no library.
+ *
+ * Field selectors are scoped to .seb-settings-wrap so they outrank core's
+ * input[type=...] rules (0-1-1, and 0-2-1 on :focus).
+ *
+ * Focus is a 2px ink outline: yellow on white is about 1.5:1
+ * and would not read as a focus ring.
+ *
+ * Logical properties where direction matters, so RTL needs no generated twin.
+ *
+ * @package Signet for Easy Digital Downloads
+ * @since   1.1.0
+ */
+
+.seb-settings-wrap {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	margin: 20px 20px 0 0;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.seb-settings-header {
+	background: var(--seb-gradient-brand);
+	border-radius: var(--seb-radius);
+	box-shadow: var(--seb-shadow-lg);
+	margin-block-end: 30px;
+	padding: 30px 40px;
+}
+
+.seb-settings-header-content {
+	align-items: center;
+	display: flex;
+	gap: 20px;
+	justify-content: space-between;
+}
+
+.seb-settings-header-left {
+	align-items: center;
+	display: flex;
+	gap: 20px;
+}
+
+.seb-settings-icon {
+	align-items: center;
+	background: var(--seb-ink);
+	border-radius: var(--seb-radius);
+	box-shadow: var(--seb-shadow-ink);
+	display: flex;
+	flex: none;
+	height: 60px;
+	justify-content: center;
+	width: 60px;
+}
+
+.seb-settings-icon .dashicons {
+	color: var(--seb-brand);
+	font-size: 32px;
+	height: 32px;
+	line-height: 32px;
+	width: 32px;
+}
+
+/* Everything on the yellow is full-strength ink: tinted ink on yellow drops
+   under 4.5:1. */
+.seb-settings-wrap .seb-settings-header h1 {
+	color: var(--seb-ink);
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	margin: 0;
+	padding: 0;
+}
+
+.seb-settings-subtitle {
+	color: var(--seb-ink);
+	font-size: 14px;
+	margin: 5px 0 0;
+}
+
+.seb-version-badge {
+	background: var(--seb-ink);
+	border-radius: 20px;
+	color: #fff;
+	flex: none;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 6px 16px;
+}
+
+/* Content region ---------------------------------------------------------- */
+
+.seb-settings-content {
+	background: var(--seb-canvas);
+	border-radius: var(--seb-radius);
+	padding: 30px;
+}
+
+/* Fixed two-up. */
+.seb-settings-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+	.seb-settings-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+.seb-settings-card {
+	background: var(--seb-surface);
+	border-radius: var(--seb-radius);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+	min-width: 0;
+}
+
+.seb-card-header {
+	align-items: center;
+	background: linear-gradient(135deg, var(--seb-canvas) 0%, var(--seb-surface) 100%);
+	border-block-end: 1px solid var(--seb-line);
+	border-radius: var(--seb-radius) var(--seb-radius) 0 0;
+	display: flex;
+	gap: 12px;
+	padding: 20px 24px;
+}
+
+.seb-card-header .dashicons {
+	color: var(--seb-brand-deep);
+	font-size: 24px;
+	height: 24px;
+	width: 24px;
+}
+
+.seb-settings-wrap .seb-card-header h2 {
+	color: var(--seb-text);
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0;
+	padding: 0;
+}
+
+/* A state pill sits at the far end of the header. */
+.seb-card-header .seb-pill {
+	margin-inline-start: auto;
+}
+
+.seb-card-body {
+	padding: 24px;
+}
+
+.seb-card-description {
+	color: var(--seb-muted);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 20px;
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+.seb-field {
+	margin-block-end: 24px;
+}
+
+.seb-field:last-child {
+	margin-block-end: 0;
+}
+
+.seb-field__label {
+	color: var(--seb-text);
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	margin-block-end: 8px;
+}
+
+.seb-settings-wrap .seb-field__input {
+	background: var(--seb-surface);
+	border: 2px solid var(--seb-line);
+	border-radius: var(--seb-radius-sm);
+	box-shadow: none;
+	color: var(--seb-text);
+	font-size: 14px;
+	line-height: 1.5;
+	max-width: 100%;
+	min-height: 0;
+	padding: 10px 14px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	width: 100%;
+}
+
+.seb-settings-wrap .seb-field__input:focus {
+	border-color: var(--seb-brand-deep);
+	box-shadow: 0 0 0 3px var(--seb-brand-ring);
+	outline: none;
+}
+
+.seb-settings-wrap .seb-field__input--code {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+}
+
+/* A pasted key or secret: shown as dots, but no password field, so no browser fills it with a saved sign-in. */
+.seb-settings-wrap .seb-field__input--secret {
+	-webkit-text-security: disc;
+}
+
+.seb-settings-wrap .seb-field__input--secret::placeholder {
+	-webkit-text-security: none;
+}
+
+.seb-field__help {
+	color: var(--seb-muted);
+	font-size: 13px;
+	line-height: 1.6;
+	margin: 8px 0 0;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+/*
+ * Qualified with .wp-core-ui and .button so they outrank the per-user admin
+ * colour scheme, which styles .wp-core-ui .button-primary and would repaint
+ * these in whatever accent the user picked.
+ */
+.wp-core-ui .button.seb-button-primary {
+	align-items: center;
+	background: var(--seb-gradient-ink);
+	border: none;
+	border-radius: var(--seb-radius-sm);
+	box-shadow: var(--seb-shadow-ink);
+	color: #fff;
+	display: inline-flex;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	height: auto;
+	line-height: 1.4;
+	min-height: 0;
+	padding: 12px 32px;
+	text-shadow: none;
+	transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+/* Yellow label on ink on hover: 10:1, and the one place the brand colour
+   carries text. */
+.wp-core-ui .button.seb-button-primary:hover,
+.wp-core-ui .button.seb-button-primary:focus {
+	background: var(--seb-ink-hover);
+	border: none;
+	box-shadow: var(--seb-shadow-ink);
+	color: var(--seb-brand);
+	outline: none;
+	transform: translateY(-1px);
+}
+
+.wp-core-ui .button.seb-button-primary:focus-visible {
+	outline: 2px solid var(--seb-ink);
+	outline-offset: 2px;
+}
+
+.wp-core-ui .button.seb-button-primary:active {
+	transform: translateY(0);
+}
+
+/* The secondary button: the Releases screen's second action. */
+.wp-core-ui .button.seb-button-secondary {
+	align-items: center;
+	background: var(--seb-surface);
+	border: 2px solid var(--seb-line);
+	border-radius: var(--seb-radius-sm);
+	box-sizing: border-box;
+	color: var(--seb-text);
+	display: inline-flex;
+	flex: none;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 6px;
+	height: auto;
+	line-height: 1.4;
+	min-height: 0;
+	padding: 10px 18px;
+}
+
+.wp-core-ui .button.seb-button-secondary:hover,
+.wp-core-ui .button.seb-button-secondary:focus {
+	background: var(--seb-brand-soft);
+	border-color: var(--seb-brand-strong);
+	box-shadow: none;
+	color: var(--seb-ink);
+}
+
+.wp-core-ui .button.seb-button-secondary:focus-visible {
+	outline: 2px solid var(--seb-ink);
+	outline-offset: 2px;
+}
+
+.seb-button-secondary .dashicons {
+	font-size: 18px;
+	height: 18px;
+	width: 18px;
+}
+
+/* Pills ------------------------------------------------------------------- */
+
+/*
+ * Ink text on every fill, measured: the status colours on their soft fills
+ * are 3.0:1 and muted grey on canvas-soft is 4.3:1, all under the 4.5:1 that
+ * 11px text needs. The fill and the words carry the state.
+ */
+.seb-pill {
+	align-items: center;
+	background: var(--seb-canvas-soft);
+	border-radius: 999px;
+	color: var(--seb-text);
+	display: inline-flex;
+	font-size: 11px;
+	font-weight: 600;
+	gap: 4px;
+	letter-spacing: 0.04em;
+	line-height: 1.6;
+	padding: 2px 10px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.seb-pill--on {
+	background: var(--seb-success-soft);
+	box-shadow: inset 0 0 0 1px var(--seb-success-line);
+}
+
+.seb-pill--warning {
+	background: var(--seb-warning-soft);
+	box-shadow: inset 0 0 0 1px var(--seb-warning-line);
+}
+
+/* Notices ----------------------------------------------------------------- */
+
+/* Information sits on the brand tint, not admin blue, so it reads as part of
+   the screen rather than as core chrome. */
+.seb-notice-info {
+	background: var(--seb-brand-tint);
+	border: 1px solid var(--seb-brand-soft);
+	border-inline-start: 4px solid var(--seb-brand-strong);
+	border-radius: var(--seb-radius-sm);
+	color: var(--seb-text);
+	display: flex;
+	font-size: 14px;
+	gap: 12px;
+	line-height: 1.5;
+	margin-block-start: 24px;
+	padding: 16px;
+}
+
+.seb-notice-info .dashicons {
+	color: var(--seb-brand-deep);
+	flex: none;
+}
+
+.seb-notice-info p {
+	font-size: 14px;
+	margin: 0;
+}
+
+/* Save bar ---------------------------------------------------------------- */
+
+/* Sticky, so saving never needs a scroll back up. Opaque, with the brand
+   rule on top, because it floats over the cards while scrolling. */
+.seb-settings-footer {
+	background: var(--seb-surface);
+	border: 1px solid var(--seb-line);
+	border-block-start: 3px solid var(--seb-brand);
+	border-radius: var(--seb-radius);
+	bottom: 0;
+	box-shadow: 0 -3px 12px rgba(38, 46, 51, 0.09);
+	display: flex;
+	justify-content: flex-end;
+	margin-block-start: 24px;
+	padding: 13px 20px;
+	position: sticky;
+	z-index: 20;
+}
+
+/* What this store sends ---------------------------------------------------- */
+
+.seb-events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.seb-events li {
+	align-items: flex-start;
+	border-block-end: 1px solid var(--seb-line);
+	display: flex;
+	gap: 14px;
+	margin: 0;
+	padding: 14px 0;
+}
+
+.seb-events li:first-child {
+	padding-block-start: 0;
+}
+
+.seb-events li:last-child {
+	border-block-end: 0;
+	padding-block-end: 0;
+}
+
+.seb-events .dashicons {
+	color: var(--seb-brand-deep);
+	flex: none;
+}
+
+.seb-events__text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	font-size: 14px;
+	gap: 2px;
+	line-height: 1.5;
+}
+
+.seb-events__text strong {
+	color: var(--seb-text);
+	font-weight: 600;
+}
+
+.seb-events__text span {
+	color: var(--seb-muted);
+	font-size: 13px;
+}
+
+/* Small screens ----------------------------------------------------------- */
+
+@media (max-width: 782px) {
+	.seb-settings-wrap {
+		margin: 12px 12px 0 0;
+	}
+
+	.seb-settings-header {
+		margin-block-end: 20px;
+		padding: 20px;
+	}
+
+	.seb-settings-header-content {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.seb-settings-icon {
+		height: 48px;
+		width: 48px;
+	}
+
+	.seb-settings-wrap .seb-settings-header h1 {
+		font-size: 22px;
+	}
+
+	.seb-settings-content {
+		padding: 14px;
+	}
+
+	.seb-card-header,
+	.seb-card-body {
+		padding: 16px;
+	}
+
+	.seb-settings-footer .button {
+		justify-content: center;
+		width: 100%;
+	}
+}
